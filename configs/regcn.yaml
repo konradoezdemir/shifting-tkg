@@ -1,0 +1,60 @@
+model: regcn
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/regcn_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    n_entities: 100
+    n_relations: 10
+    time_span: 100
+    seed: 0
+    allow_self_loops: false
+
+regcn:
+  model:
+    decoder: convtranse
+    encoder: uvrgcn
+    n_hidden: 200
+    n_layers: 1 #2
+    n_bases: 100
+    n_basis: 100
+    dropout: 0.2
+
+  training:
+    n_epochs: 50
+    patience: 10
+    train_history_len: 10 #6
+    test_history_len: 10 #6
+    evaluate_every: 1
+    grad_norm: 1.0
+    lr: 0.001
+    task_weight: 0.7
+
+  dropout:
+    input_dropout: 0.2
+    hidden_dropout: 0.2
+    feat_dropout: 0.2
+
+  architecture:
+    self_loop: true
+    skip_connect: false
+    layer_norm: true
+    aggregation: none
+
+  regularization:
+    weight: 0.5
+    discount: 1.0
+    angle: 10
+
+  runtime:
+    repo_path: external/RE-GCN

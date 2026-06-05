@@ -1,0 +1,42 @@
+model: cogntke
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/cogntke_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+cogntke:
+  model:
+    model_class_name: TRED_GNN20
+    n_layer: 3
+    window_size: 10
+    hidden_dim: 64
+    max_global_window_size: 5000
+    attention_dim: 5
+    act: idd
+    dropout: 0.25
+    time_dim: 16
+    lamb: 0.00012
+
+  training:
+    n_epochs: 50
+    patience: 10
+    evaluate_every: 1
+    batch_size: 128
+    lr: 0.005
+    grad_norm: 1.0
+
+  runtime:
+    repo_path: external/CognTKE

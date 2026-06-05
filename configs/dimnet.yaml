@@ -1,0 +1,45 @@
+model: dimnet
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/dimnet_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+dimnet:
+  model:
+    history_len: 10
+    topk: 50
+    input_dim: 128
+    num_head: 4
+    message_func: transe
+    aggregate_func: pna
+    num_ly: 3
+    short_cut: true
+    layer_norm: true
+    activation: rrelu
+    input_dropout: 0.2
+    hidden_dropout: 0.2
+    feat_dropout: 0.2
+
+  training:
+    n_epochs: 50
+    patience: 10
+    evaluate_every: 1
+    lr: 0.001
+    decay: 0.0001
+    grad_norm: 1.0
+
+  runtime:
+    repo_path: external/DiMNet

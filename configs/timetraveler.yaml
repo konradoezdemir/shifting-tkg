@@ -1,0 +1,46 @@
+model: timetraveler
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/timetraveler_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+timetraveler:
+  model:
+    ent_dim: 80
+    rel_dim: 100
+    state_dim: 100
+    hidden_dim: 100
+    time_dim: 20
+    entities_embeds_method: dynamic
+    path_length: 3
+    max_action_num: 50
+    beam_size: 100
+    Lambda: 0.0
+    Gamma: 0.95
+    Ita: 0.01
+    Zita: 0.9
+
+  training:
+    n_epochs: 50
+    patience: 10
+    evaluate_every: 1 #speed up training here 
+    batch_size: 512
+    lr: 0.001
+    clip_gradient: 10.0
+    num_workers: 0
+
+  runtime:
+    repo_path: external/TITer

@@ -1,0 +1,21 @@
+[submodule "external/RE-GCN"]
+	path = external/RE-GCN
+	url = https://github.com/Lee-zix/RE-GCN
+[submodule "external/DiMNet"]
+	path = external/DiMNet
+	url = https://github.com/hhdo/DiMNet
+[submodule "external/TLogic"]
+	path = external/TLogic
+	url = https://github.com/liu-yushan/TLogic
+[submodule "external/TITer"]
+	path = external/TITer
+	url = https://github.com/JHL-HUST/TITer/
+[submodule "external/CognTKE"]
+	path = external/CognTKE
+	url = https://github.com/WeiChen3690/CognTKE
+[submodule "external/DGB"]
+	path = external/DGB
+	url = https://github.com/fpour/DGB
+[submodule "external/recurrency_baseline_tkg"]
+	path = external/recurrency_baseline_tkg
+	url = https://github.com/nec-research/recurrency_baseline_tkg

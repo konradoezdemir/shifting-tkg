@@ -1,0 +1,28 @@
+model: edgebank
+seed: 1
+device: cpu
+output_dir: results/{dataset_id}/edgebank_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+edgebank:
+  memory:
+    memory_mode: unlim_mem # choose from unlim_mem, repeat_freq, time_window
+    window_mode: fixed # used only when memory_mode: time_window
+    memory_span: 0.15
+    learn_through_time: true
+
+  runtime:
+    repo_path: external/DGB

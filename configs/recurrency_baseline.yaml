@@ -1,0 +1,33 @@
+model: recurrency_baseline
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/recurrency_baseline_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+recurrency_baseline:
+  scoring:
+    window: 0
+    include_psi: true
+    include_xi: true
+    lmbda_psi: 0.1 #also serves as fallback for tuning
+    alpha: 0.99999 #also serves as fallback for tuning
+
+  tuning:
+    learn_lmbda_psi: true
+    learn_alpha: true
+
+  runtime:
+    repo_path: external/recurrency_baseline_tkg

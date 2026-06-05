@@ -1,0 +1,36 @@
+model: tlogic
+seed: 1
+device: cuda
+output_dir: results/{dataset_id}/tlogic_seed_{seed}
+test_only: false
+checkpoint_path: null
+
+synthetic_dataset:
+  name: fixed_null_large
+  variant: fixed_null
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+
+tlogic:
+  learning:
+    rule_lengths: [1, 2]
+    num_walks: 100
+    transition_distr: exp
+
+  application:
+    window: -1
+    top_k: 20
+    min_conf: 0.01
+    min_body_supp: 2
+    lmbda: 0.1
+    alpha: 0.5
+    score_args: [0.1, 0.5]
+
+  runtime:
+    repo_path: external/TLogic

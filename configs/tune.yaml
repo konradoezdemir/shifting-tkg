@@ -1,0 +1,24 @@
+regcn:
+  n_layers: [1, 2]
+  history_len: [1, 2, 3, 4, 5, 10, 15]
+
+tlogic:
+  num_walks: [10, 100, 200] #, 25, 50, 
+  transition_distr: [exp, unif]
+  rule_lengths: [[1, 2, 3]] #[1], [1, 2], 
+  window: [10, 50, 0] #25, 100, 200,
+  top_k: [10, 20]
+  alpha: [0, 0.5,1] # 0.25,  0.75, 
+  lmbda: [0.1, 0.5, 1] #0.01,
+
+dimnet:
+  history_len: [10, 2, 5]
+  num_ly: [1, 3]
+  num_head: [1, 4]
+
+timetraveler:
+  max_action_num: [30, 50, 60]
+
+recurrency_baseline:
+  learn_lmbda_psi: true
+  learn_alpha: true

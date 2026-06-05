@@ -1,0 +1,26 @@
+synthetic_dataset:
+  name: periodicity_break_large
+  variant: periodicity_break
+  size: large
+  root_dir: synthetic_data
+  split:
+    val_ratio: 0.15
+    test_ratio: 0.15
+  generation:
+    seed: 0
+    allow_self_loops: false
+    shift_ts: 67
+    seasonality_pattern_pre: [H, L, N, L]
+    H_pre:
+      subset_entities: 0.012
+      subset_relations: 0.125
+    L_pre:
+      subset_entities: 0.018
+      subset_relations: 0.250
+    seasonality_pattern_post: [N, H, L, L]
+    H_post:
+      subset_entities: 0.036
+      subset_relations: 0.500
+    L_post:
+      subset_entities: 0.024
+      subset_relations: 0.250
