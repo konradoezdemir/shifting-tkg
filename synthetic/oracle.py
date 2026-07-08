@@ -174,7 +174,7 @@ def _recurrence_scores_at(
     n_relations: int,
     allow_self_loops: bool,
 ) -> dict[int, float]:
-    recurrence_mode = str(mechanism.get("recurrence_mode", "binary")).strip().lower()
+    recurrence_mode = str(mechanism.get("recurrence_mode", "decayed")).strip().lower()
     decay = float(mechanism.get("decay", 0.9))
     effect_mode = str(mechanism.get("effect_mode", "persistent")).strip().lower()
     shift_ts = int(mechanism.get("shift_ts", -1))
@@ -429,7 +429,7 @@ def _oracle_scores(
         return scores
 
     rho = float(mechanism.get("rho", 2.0))
-    recurrence_mode = str(mechanism.get("recurrence_mode", "binary")).strip().lower()
+    recurrence_mode = str(mechanism.get("recurrence_mode", "decayed")).strip().lower()
     recurrence_scores = _recurrence_scores_at(
         history_quads,
         query_ts=ts,

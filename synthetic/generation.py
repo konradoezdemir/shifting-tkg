@@ -868,7 +868,7 @@ def generate_recurrence_tkg(generation_cfg: dict[str, Any]) -> list[np.ndarray]:
         memory_loss_share = float(generation_cfg.get("memory_loss_share", 0.5))
         if not (0.0 <= memory_loss_share <= 1.0):
             raise ValueError(f"memory_loss_share must lie in [0, 1], got {memory_loss_share}")
-    recurrence_mode = str(generation_cfg.get("recurrence_mode", "binary")).strip().lower()
+    recurrence_mode = str(generation_cfg.get("recurrence_mode", "decayed")).strip().lower()
     if recurrence_mode not in {"binary", "decayed"}:
         raise ValueError("recurrence_mode must be one of: binary, decayed")
     decay = float(generation_cfg.get("decay", 0.9))
@@ -1074,7 +1074,7 @@ def controlled_generation_metadata(variant: str, generation_cfg: dict[str, Any])
         effect_mode = str(generation_cfg.get("effect_mode", "persistent")).strip().lower()
         metadata.update(
             {
-                "recurrence_mode": str(generation_cfg.get("recurrence_mode", "binary")).strip().lower(),
+                "recurrence_mode": str(generation_cfg.get("recurrence_mode", "decayed")).strip().lower(),
                 "decay": float(generation_cfg.get("decay", 0.9)),
             }
         )

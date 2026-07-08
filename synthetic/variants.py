@@ -134,7 +134,7 @@ def resolve_synthetic_dataset_config(dataset_cfg: dict[str, Any]) -> dict[str, A
                 _reject_keys(generation_cfg, variant, {"gamma_pre", "gamma_post", "shift_ts", "class_dissolving_share"})
                 generation_cfg.setdefault("gamma", 2.0)
         elif mechanism == "recurrence":
-            generation_cfg.setdefault("recurrence_mode", "binary")
+            generation_cfg.setdefault("recurrence_mode", "decayed")
             if mode == "break":
                 generation_cfg.setdefault("shift_ts", int(generation_cfg["time_span"]) // 2)
                 _reject_variant_keys(
