@@ -6,6 +6,10 @@ This repository contains the synthetic temporal knowledge graph (TKG) data gener
 
 Generated datasets, checkpoints, metrics, Slurm logs, and sweep outputs are intentionally not versioned. They are regenerated under ignored directories such as `synthetic_data/`, `results/`, and `slurm_outs/`.
 
+## Appendix
+
+The appendix can be found here: [View PDF](Appendix_for_Temporal_Knowledge_Graph_Forecasting_under_Distribution_Shifts__A_Synthetic_Evaluation.pdf)
+
 ## Repository Map
 
 - `generate_synthetic.py`: generate a synthetic dataset CSV and metadata without running a model.
